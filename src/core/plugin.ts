@@ -12,11 +12,6 @@ import {
 	DEFAULT_SETTINGS,
 } from "./settings";
 import { updateArtists } from "./commands/update-artists";
-import { recommendAlbum } from "./commands/recommend-album";
-import {
-	type ExtendedMetadataCacheHandle,
-	getAPI,
-} from "obsidian-extended-metadatacache";
 import { addGig } from "./commands/add-gig";
 
 export default class ApolloPlugin extends Plugin {
@@ -24,7 +19,6 @@ export default class ApolloPlugin extends Plugin {
 	private readonly _fileSystem: IFileSystem;
 	private readonly _httpClient: IHttpClient;
 	private readonly _musicbrainzClient: IMusicbrainzClient;
-	private readonly _extendedCache: ExtendedMetadataCacheHandle;
 
 	constructor(app: App, manifest: PluginManifest) {
 		super(app, manifest);
@@ -38,7 +32,6 @@ export default class ApolloPlugin extends Plugin {
 
 		this._httpClient = new HttpClient();
 		this._musicbrainzClient = new MusicbrainzClient(this._httpClient);
-		this._extendedCache = getAPI(this.app);
 	}
 
 	public async onload(): Promise<void> {
@@ -70,19 +63,6 @@ export default class ApolloPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: "recommend-album",
-			name: "Recommend album",
-			callback: () => {
-				recommendAlbum(
-					this.app,
-					this.settings,
-					this._fileSystem,
-					this._extendedCache.api,
-				);
-			},
-		});
-
-		this.addCommand({
 			id: "add-gig",
 			name: "Add gig",
 			callback: async () => {
@@ -93,10 +73,6 @@ export default class ApolloPlugin extends Plugin {
 		this.addSettingTab(
 			new ApolloSettingsTab(this.app, this, this._fileSystem),
 		);
-	}
-
-	public onunload(): void {
-		this._extendedCache.release();
 	}
 
 	private async loadSettings(): Promise<void> {

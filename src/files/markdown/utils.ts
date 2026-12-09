@@ -8,6 +8,10 @@ import type {
 	Paragraph,
 	PhrasingContent,
 	Root,
+	RootContent,
+	Table,
+	TableCell,
+	TableRow,
 	Text,
 } from "mdast";
 
@@ -82,5 +86,28 @@ export function buildListItem(
 		type: "listItem",
 		spread: false,
 		children: children,
+	};
+}
+
+export function buildTable(rows: TableRow[]): Table {
+	return {
+		type: "table",
+		children: rows,
+	};
+}
+
+export function buildTableRow(cells: TableCell[]): TableRow {
+	return {
+		type: "tableRow",
+		children: cells,
+	};
+}
+
+export function buildTableCell(content: PhrasingContent | PhrasingContent[]): TableCell {
+	const children = Array.isArray(content) ? content : [content];
+
+	return {
+		type: "tableCell",
+		children: children
 	};
 }

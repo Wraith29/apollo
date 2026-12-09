@@ -10,7 +10,7 @@ export interface IMusicbrainzClient {
 
 export class MusicbrainzClient implements IMusicbrainzClient {
 	private readonly _baseUrl: string = "https://musicbrainz.org/ws/2";
-	private readonly _minDelayMs: number = 1000;
+	private readonly _minDelayMs: number = 2000;
 
 	// Maximum according to MusicBrainz
 	private readonly _pageSize: number = 100;

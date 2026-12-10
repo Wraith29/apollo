@@ -21,11 +21,11 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       obsidian:
-        specifier: ^1.13.1
-        version: 1.14.4(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
+        specifier: ^1.16.0
+        version: 1.16.0(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
       obsidian-extended-metadatacache:
         specifier: ^0.5.1
-        version: 0.5.1(obsidian@1.14.4(@codemirror/state@6.7.6)(@codemirror/view@6.43.13))
+        version: 0.5.1(obsidian@1.16.0(@codemirror/state@6.7.6)(@codemirror/view@6.43.13))
       remark-frontmatter:
         specifier: ^5.0.0
         version: 5.0.0
@@ -1469,8 +1469,8 @@ packages:
     peerDependencies:
       obsidian: '>=1.5.7'
 
-  obsidian@1.14.4:
-    resolution: {integrity: sha512-Kyo+5t0wFW2On5irLOPrgtwWDnaJsvE9n/P1OVvdPytx+NqeHJXvxVqADNOqLp9bU1+I64B6i+dHb0fxR/ss3w==}
+  obsidian@1.16.0:
+    resolution: {integrity: sha512-kMnyIP3t1QrxUNyQVqs3hrobUS5cD1HJHPeK9pZBez+oY1Th6zYZ2/tgrE9etSURpmam76YBWGbhwU9lubHqJA==}
     peerDependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.43.13
@@ -3448,11 +3448,11 @@ snapshots:
       define-properties: 1.2.1
       es-object-atoms: 1.1.2
 
-  obsidian-extended-metadatacache@0.5.1(obsidian@1.14.4(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)):
+  obsidian-extended-metadatacache@0.5.1(obsidian@1.16.0(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)):
     dependencies:
-      obsidian: 1.14.4(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
+      obsidian: 1.16.0(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
 
-  obsidian@1.14.4(@codemirror/state@6.7.6)(@codemirror/view@6.43.13):
+  obsidian@1.16.0(@codemirror/state@6.7.6)(@codemirror/view@6.43.13):
     dependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.43.13

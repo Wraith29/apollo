@@ -1,4 +1,4 @@
-import { type App, Plugin, type PluginManifest } from "obsidian";
+import { type App, Plugin, type PluginManifest, Notice } from "obsidian";
 import { HttpClient, type IHttpClient } from "@/clients/http";
 import {
 	type IMusicbrainzClient,
@@ -18,7 +18,7 @@ export default class ApolloPlugin extends Plugin {
 	public settings: ApolloSettings;
 	private readonly _fileSystem: IFileSystem;
 	private readonly _httpClient: IHttpClient;
-	private readonly _musicbrainzClient: IMusicbrainzClient;
+	private _musicbrainzClient: IMusicbrainzClient | null = null;
 
 	constructor(app: App, manifest: PluginManifest) {
 		super(app, manifest);
@@ -31,11 +31,15 @@ export default class ApolloPlugin extends Plugin {
 		);
 
 		this._httpClient = new HttpClient();
-		this._musicbrainzClient = new MusicbrainzClient(this._httpClient);
 	}
 
 	public async onload(): Promise<void> {
 		await this.loadSettings();
+		this._musicbrainzClient = new MusicbrainzClient(this._httpClient, this.settings);
+		if (this._musicbrainzClient === null) {
+			new Notice("Something went wrong loading the plugin.");
+			throw new Error("Failed to load plugin");
+		}
 
 		this.addCommand({
 			id: "add-artist",
@@ -45,7 +49,7 @@ export default class ApolloPlugin extends Plugin {
 					this.app,
 					this.settings,
 					this._fileSystem,
-					this._musicbrainzClient,
+					this._musicbrainzClient!,
 				);
 			},
 		});
@@ -57,7 +61,7 @@ export default class ApolloPlugin extends Plugin {
 				await updateArtists(
 					this.settings,
 					this._fileSystem,
-					this._musicbrainzClient,
+					this._musicbrainzClient!,
 				);
 			},
 		});
@@ -80,7 +84,7 @@ export default class ApolloPlugin extends Plugin {
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded);
 	}
 
-	async saveSettings() {
+	public async saveSettings() {
 		await this.saveData(this.settings);
 	}
 }

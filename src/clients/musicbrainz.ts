@@ -1,24 +1,32 @@
 import type { ArtistDetails, ReleaseGroup, ReleaseGroupBrowseRequest } from "@/types/musicbrainz";
 import type { IHttpClient } from "./http";
 import type { RequestUrlParam } from "obsidian";
+import { ApolloSettings } from "@/core/settings";
 
 const USER_AGENT = "ObsidianMusicManager/1.0.0 (i.acnaylor@gmail.com)";
+
+const MUSICBRAINZ_DEFAULT_API = "https://musicbrainz.org";
 
 export interface IMusicbrainzClient {
 	getArtistDetails(mbid: string): Promise<ArtistDetails>;
 }
 
 export class MusicbrainzClient implements IMusicbrainzClient {
-	private readonly _baseUrl: string = "https://musicbrainz.org/ws/2";
+	private readonly _baseUrl: string;
 	private readonly _minDelayMs: number = 2000;
 
 	// Maximum according to MusicBrainz
 	private readonly _pageSize: number = 100;
 	private readonly _client: IHttpClient;
 
-	constructor(client: IHttpClient) {
+	constructor(client: IHttpClient, settings: ApolloSettings) {
 		this._client = client;
 		this._client.setMinimumDelay(this._minDelayMs);
+
+		const base = settings.musicbrainzUrlOverride.length > 0
+			? settings.musicbrainzUrlOverride
+			: MUSICBRAINZ_DEFAULT_API;
+		this._baseUrl = `${base}/ws/2`;
 	}
 
 	public getMinDelay(): number {
@@ -65,14 +73,14 @@ export class MusicbrainzClient implements IMusicbrainzClient {
 
 			releaseGroups.push(...result["release-groups"]);
 			offset = releaseGroups.length;
-			total =result["release-group-count"];
+			total = result["release-group-count"];
 		} while (releaseGroups.length < total);
 
 		return releaseGroups;
 	}
 
 
-	private buildRequest(url: string): RequestUrlParam{
+	private buildRequest(url: string): RequestUrlParam {
 		return {
 			url: url,
 			headers: {

@@ -5,11 +5,13 @@ import type ApolloPlugin from "./plugin";
 export type ApolloSettings = {
 	dataRoot: string;
 	defaultSupportActCount: number;
+	musicbrainzUrlOverride: string;
 };
 
 export const DEFAULT_SETTINGS: ApolloSettings = {
 	dataRoot: "Music",
 	defaultSupportActCount: 2,
+	musicbrainzUrlOverride: "",
 };
 
 export class ApolloSettingsTab extends PluginSettingTab {
@@ -50,11 +52,24 @@ export class ApolloSettingsTab extends PluginSettingTab {
 			)
 			.addSlider((slider) => {
 				slider.setLimits(0, 10, 1);
-				slider.setValue(2);
+				slider.setValue(this._plugin.settings.defaultSupportActCount);
+
 				slider.onChange(async (value: number) => {
 					this._plugin.settings.defaultSupportActCount = value;
 					await this._plugin.saveSettings();
 				});
+			});
+
+		new Setting(containerEl)
+			.setName("Musicbrainz api url override.")
+			.setDesc("When calling out to musicbrainz, the api base url to use.\nChanging this setting requires reloading the plugin.")
+			.addText(text => {
+				text.setValue(this._plugin.settings.musicbrainzUrlOverride);
+
+				text.onChange(async (value: string) => {
+					this._plugin.settings.musicbrainzUrlOverride = value;
+					await this._plugin.saveSettings();
+				})
 			});
 	}
 }

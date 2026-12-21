@@ -13,6 +13,7 @@ import {
 } from "./settings";
 import { updateArtists } from "./commands/update-artists";
 import { addGig } from "./commands/add-gig";
+import { albumOfTheDay } from "./commands/album-of-the-day";
 
 export default class ApolloPlugin extends Plugin {
 	public settings: ApolloSettings;
@@ -35,7 +36,10 @@ export default class ApolloPlugin extends Plugin {
 
 	public async onload(): Promise<void> {
 		await this.loadSettings();
-		this._musicbrainzClient = new MusicbrainzClient(this._httpClient, this.settings);
+		this._musicbrainzClient = new MusicbrainzClient(
+			this._httpClient,
+			this.settings,
+		);
 		if (this._musicbrainzClient === null) {
 			new Notice("Something went wrong loading the plugin.");
 			throw new Error("Failed to load plugin");
@@ -71,6 +75,14 @@ export default class ApolloPlugin extends Plugin {
 			name: "Add gig",
 			callback: async () => {
 				await addGig(this.app, this.settings, this._fileSystem);
+			},
+		});
+
+		this.addCommand({
+			id: "album-of-the-day",
+			name: "Album of the day",
+			callback: async () => {
+				await albumOfTheDay(this.settings, this._fileSystem);
 			},
 		});
 

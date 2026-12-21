@@ -12,6 +12,7 @@ export interface IFileSystem {
 
 	readFile(path: string): Promise<string>;
 	writeFile(path: string, content: string): Promise<void>;
+	appendFile(path: string, content: string): Promise<void>;
 	openFile(path: string): Promise<void>;
 
 	getAllFolders(): string[];
@@ -70,6 +71,17 @@ export class FileSystem implements IFileSystem {
 		}
 
 		await this._vault.modify(file, content);
+	}
+
+	public async appendFile(path: string, content: string): Promise<void> {
+		await this.ensureFileExists(path);
+
+		const file = this._vault.getFileByPath(path);
+		if (!file) {
+			throw new FileNotFoundError(path);
+		}
+
+		await this._vault.append(file, content);
 	}
 
 	public async openFile(path: string): Promise<void> {

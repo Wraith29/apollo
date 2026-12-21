@@ -79,7 +79,10 @@ export default class ArtistDetailsFile {
 		await inst.processPropertiesFromFile();
 
 		const currentData = await fileSystem.readFile(filePath);
-		const processor = unified().use(remarkParse).use(remarkFrontmatter);
+		const processor = unified()
+			.use(remarkParse)
+			.use(remarkFrontmatter)
+			.use(remarkGfm);
 		const ast = processor.parse(currentData);
 
 		inst.processNotes(ast);
@@ -106,7 +109,14 @@ export default class ArtistDetailsFile {
 	}
 
 	public getReleaseGroupsOfType(primaryType: string): ReleaseGroup[] {
-		return this._releases[primaryType] ?? [];
+		// return a copy of the release groups so that we can modify without messing stuff up
+		return this._releases[primaryType]
+			? JSON.parse(JSON.stringify(this._releases[primaryType]))
+			: [];
+	}
+
+	public get artistId(): string {
+		return this._properties["musicbrainz-id"] ?? "";
 	}
 
 	private buildAst(): Root {
@@ -309,16 +319,48 @@ export default class ArtistDetailsFile {
 				continue;
 			}
 
-			const releasesListNode = ast.children[indexOfHeader + 1];
-			if (releasesListNode?.type !== "list") {
+			const releasesTableNode = ast.children[indexOfHeader + 1];
+			if (releasesTableNode?.type !== "table") {
 				continue;
 			}
-			const releasesList = releasesListNode;
 
-			const releaseGroups = releasesList.children
-				.map((child) =>
-					this.parseReleaseGroupFromListItem(child, typeName),
-				)
+			// Table Headers:
+			// Release Date, Title, Secondary Type(s)
+
+			const releaseGroups = releasesTableNode.children
+				.slice(1)
+				.map((row) => {
+					const dateNode = row.children[0]?.children[0];
+					if (dateNode?.type !== "text") {
+						return null;
+					}
+					const titleLinkNode = row.children[1]?.children[0];
+					if (titleLinkNode?.type !== "link") {
+						return null;
+					}
+					const id = extractMbidFromUrl(titleLinkNode.url);
+					const titleNode = titleLinkNode.children[0];
+					if (titleNode?.type !== "text") {
+						return null;
+					}
+					const title = titleNode.value;
+
+					const secondaryTypesNode = row.children[2]?.children;
+					// Evil one liner >:)
+					const secondaryTypes =
+						secondaryTypesNode &&
+						secondaryTypesNode.length >= 1 &&
+						secondaryTypesNode[0]?.type === "text"
+							? secondaryTypesNode[0].value?.split(",")
+							: [];
+
+					return <ReleaseGroup>{
+						"first-release-date": dateNode.value,
+						id: id,
+						title: title,
+						"secondary-types": secondaryTypes,
+					};
+				})
 				.filter((grp) => grp !== null);
 
 			this._releases[typeName] = releaseGroups;
@@ -342,81 +384,5 @@ export default class ArtistDetailsFile {
 			.map((child) => child.value);
 
 		return releaseTypes;
-	}
-
-	private parseReleaseGroupFromListItem(
-		item: ListItem,
-		primaryType: string,
-	): ReleaseGroup | null {
-		const link = item.children
-			.find((child) => child.type === "paragraph")
-			?.children.find((child) => child.type === "link");
-
-		if (!link) {
-			return null;
-		}
-		const mbid = extractMbidFromUrl(link.url);
-
-		const linkText = link.children.find((child) => child.type === "text");
-		if (!linkText) {
-			return null;
-		}
-		const title = linkText.value;
-
-		const dataList = item.children.find(
-			(child) => child.type === "list",
-		)?.children;
-		if (!dataList) {
-			return null;
-		}
-
-		const textNodes = dataList
-			.flatMap((listItem) => {
-				const itemParagraph = listItem.children.find(
-					(child) => child.type === "paragraph",
-				);
-				if (!itemParagraph) {
-					return null;
-				}
-
-				const itemText = itemParagraph.children.find(
-					(child) => child.type === "text",
-				);
-				if (!itemText) {
-					return null;
-				}
-
-				return itemText.value;
-			})
-			.filter((node) => node !== null);
-
-		const releaseDateText = textNodes.find((child) =>
-			child.startsWith("Release Date: "),
-		);
-		if (!releaseDateText) {
-			return null;
-		}
-		const releaseDate = releaseDateText.substring(
-			releaseDateText.length - 10,
-		);
-
-		let secondaryTypes: string[] = [];
-		const secondaryTypeText = textNodes.find((child) =>
-			child.startsWith("Secondary Types: "),
-		);
-		if (secondaryTypeText) {
-			const typeList = secondaryTypeText.split(": ")[1];
-			if (typeList) {
-				secondaryTypes = typeList.split(",");
-			}
-		}
-
-		return {
-			id: mbid,
-			title: title,
-			"primary-type": primaryType,
-			"secondary-types": secondaryTypes,
-			"first-release-date": releaseDate,
-		};
 	}
 }

@@ -1,12 +1,12 @@
 import type { App } from "obsidian";
-import type { ApolloSettings } from "../settings";
-import type { IFileSystem } from "@/files/filesystem";
-import { joinAndNormalizePath } from "@/utils/path";
-import { AddGigModal, type GigProps } from "../components/add-gig-modal";
-import type { HandleSubmitFn } from "@/types/modal";
-import GigFile from "@/files/markdown/gig";
+import type { ApolloSettings } from "../settings.ts";
+import type { IFileSystem } from "@/files/filesystem.ts";
+import { joinAndNormalizePath } from "@/utils/path.ts";
+import { AddGigModal, type GigProps } from "../components/add-gig-modal.ts";
+import type { HandleSubmitFn } from "@/types/modal.ts";
+import GigFile from "@/files/markdown/gig.ts";
 import { format } from "date-fns";
-import { DATE_FORMAT_YMD } from "@/consts";
+import { DATE_FORMAT_YMD } from "@/consts.ts";
 
 export async function addGig(
 	app: App,

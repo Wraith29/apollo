@@ -1,4 +1,4 @@
-import type { HandleSubmitFn } from "@/types/modal";
+import type { HandleSubmitFn } from "@/types/modal.ts";
 import { type App, Modal, Setting } from "obsidian";
 
 export class AddArtistModal extends Modal {

@@ -1,19 +1,19 @@
 import { type App, Plugin, type PluginManifest, Notice } from "obsidian";
-import { HttpClient, type IHttpClient } from "@/clients/http";
+import { HttpClient, type IHttpClient } from "@/clients/http.ts";
 import {
 	type IMusicbrainzClient,
 	MusicbrainzClient,
-} from "@/clients/musicbrainz";
-import { addArtist } from "@/core/commands/add-artist";
-import { FileSystem, type IFileSystem } from "@/files/filesystem";
+} from "@/clients/musicbrainz.ts";
+import { addArtist } from "@/core/commands/add-artist.ts";
+import { FileSystem, type IFileSystem } from "@/files/filesystem.ts";
 import {
 	type ApolloSettings,
 	ApolloSettingsTab,
 	DEFAULT_SETTINGS,
-} from "./settings";
-import { updateArtists } from "./commands/update-artists";
-import { addGig } from "./commands/add-gig";
-import { albumOfTheDay } from "./commands/album-of-the-day";
+} from "./settings.ts";
+import { updateArtists } from "./commands/update-artists.ts";
+import { addGig } from "./commands/add-gig.ts";
+import { albumOfTheDay } from "./commands/album-of-the-day.ts";
 
 export default class ApolloPlugin extends Plugin {
 	public settings: ApolloSettings;
@@ -93,7 +93,7 @@ export default class ApolloPlugin extends Plugin {
 
 	private async loadSettings(): Promise<void> {
 		const loaded = (await this.loadData()) as Partial<ApolloSettings>;
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded);
+		this.settings = ({...DEFAULT_SETTINGS,...loaded,});
 	}
 
 	public async saveSettings() {

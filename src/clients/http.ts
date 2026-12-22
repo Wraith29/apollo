@@ -4,7 +4,7 @@ import {
 	type RequestUrlResponse,
 	requestUrl,
 } from "obsidian";
-import { sleep } from "@/utils/sleep";
+import { sleep } from "@/utils/sleep.ts";
 
 export interface IHttpClient {
 	httpGet<T>(request: RequestUrlParam): Promise<T>;
@@ -13,8 +13,8 @@ export interface IHttpClient {
 }
 
 export class HttpClient implements IHttpClient {
-	private _minimumDelay: number = 500;
-	private _lastCall: number = 0;
+	private _minimumDelay = 500;
+	private _lastCall = 0;
 
 	public setMinimumDelay(ms: number): void {
 		this._minimumDelay = ms;
@@ -31,7 +31,7 @@ export class HttpClient implements IHttpClient {
 			console.error({
 				message: "Failed to request url",
 				url: request.url,
-				error: error,
+				error,
 			});
 			new Notice(
 				"Failed to get artist details.\nSee console for more information.",

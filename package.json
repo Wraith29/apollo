@@ -7,8 +7,8 @@
 	"scripts": {
 		"dev": "pnpm exec node esbuild.config.mjs",
 		"build": "tsc -noEmit -skipLibCheck && pnpm exec node esbuild.config.mjs production",
-		"lint": "pnpm dlx biome lint --fix",
-		"lint-ci": "pnpm dlx biome lint"
+		"lint": "pnpm biome lint --fix",
+		"lint-ci": "pnpm biome lint"
 	},
 	"keywords": [],
 	"license": "0-BSD",

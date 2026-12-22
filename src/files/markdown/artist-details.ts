@@ -3,9 +3,9 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
 import { unified } from "unified";
-import type { IFileSystem } from "@/files/filesystem";
-import type { ArtistDetails, ReleaseGroup } from "@/types/musicbrainz";
-import { extractMbidFromUrl } from "@/utils/url";
+import type { IFileSystem } from "@/files/filesystem.ts";
+import type { ArtistDetails, ReleaseGroup } from "@/types/musicbrainz.ts";
+import { extractMbidFromUrl } from "@/utils/url.ts";
 import {
 	buildHeading,
 	buildLink,
@@ -17,7 +17,7 @@ import {
 	buildTableRow,
 	buildText,
 	getIndexOfHeader,
-} from "./utils";
+} from "./utils.ts";
 import remarkGfm from "remark-gfm";
 
 export type FileProperties = {
@@ -271,7 +271,7 @@ export default class ArtistDetailsFile {
 			"musicbrainz-url": `https://musicbrainz.org/artist/${artistDetails.id}`,
 			"spotify-url": spotifyUrl,
 			"instagram-url": instagramUrl,
-			tags: tags,
+			tags,
 		};
 	}
 
@@ -356,8 +356,8 @@ export default class ArtistDetailsFile {
 
 					return <ReleaseGroup>{
 						"first-release-date": dateNode.value,
-						id: id,
-						title: title,
+						id,
+						title,
 						"secondary-types": secondaryTypes,
 					};
 				})

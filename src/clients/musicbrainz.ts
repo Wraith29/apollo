@@ -1,7 +1,7 @@
-import type { ArtistDetails, ReleaseGroup, ReleaseGroupBrowseRequest } from "@/types/musicbrainz";
-import type { IHttpClient } from "./http";
+import type { ArtistDetails, ReleaseGroup, ReleaseGroupBrowseRequest } from "@/types/musicbrainz.ts";
+import type { IHttpClient } from "./http.ts";
 import type { RequestUrlParam } from "obsidian";
-import { ApolloSettings } from "@/core/settings";
+import type { ApolloSettings } from "@/core/settings.ts";
 
 const USER_AGENT = "ObsidianMusicManager/1.0.0 (i.acnaylor@gmail.com)";
 
@@ -61,8 +61,8 @@ export class MusicbrainzClient implements IMusicbrainzClient {
 	private async getAllReleaseGroups(mbid: string): Promise<ReleaseGroup[]> {
 		const releaseGroups: ReleaseGroup[] = [];
 
-		let total: number = 0;
-		let offset: number = 0;
+		let total = 0;
+		let offset = 0;
 		let result: ReleaseGroupBrowseRequest;
 
 		do {
@@ -82,7 +82,7 @@ export class MusicbrainzClient implements IMusicbrainzClient {
 
 	private buildRequest(url: string): RequestUrlParam {
 		return {
-			url: url,
+			url,
 			headers: {
 				"User-Agent": USER_AGENT,
 				"Accept": "application/json"

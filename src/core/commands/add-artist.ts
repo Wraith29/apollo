@@ -1,12 +1,12 @@
 import type { App } from "obsidian";
-import type { IMusicbrainzClient } from "@/clients/musicbrainz";
-import type { IFileSystem } from "@/files/filesystem";
-import { AddArtistModal } from "../components/add-artist-modal";
-import type { ApolloSettings } from "../settings";
-import ArtistDetailsFile from "@/files/markdown/artist-details";
-import { joinAndNormalizePath } from "@/utils/path";
-import { extractMbidFromUrl } from "@/utils/url";
-import type { HandleSubmitFn } from "@/types/modal";
+import type { IMusicbrainzClient } from "@/clients/musicbrainz.ts";
+import type { IFileSystem } from "@/files/filesystem.ts";
+import { AddArtistModal } from "../components/add-artist-modal.ts";
+import type { ApolloSettings } from "../settings.ts";
+import ArtistDetailsFile from "@/files/markdown/artist-details.ts";
+import { joinAndNormalizePath } from "@/utils/path.ts";
+import { extractMbidFromUrl } from "@/utils/url.ts";
+import type { HandleSubmitFn } from "@/types/modal.ts";
 
 export async function addArtist(
 	app: App,

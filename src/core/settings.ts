@@ -1,6 +1,6 @@
 import { type App, PluginSettingTab, Setting } from "obsidian";
-import type { IFileSystem } from "@/files/filesystem";
-import type ApolloPlugin from "./plugin";
+import type { IFileSystem } from "@/files/filesystem.ts";
+import type ApolloPlugin from "./plugin.ts";
 
 export type ApolloSettings = {
 	dataRoot: string;

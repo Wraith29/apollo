@@ -1,12 +1,12 @@
-import { IFileSystem } from "@/files/filesystem";
-import { ApolloSettings } from "../settings";
-import { joinAndNormalizePath } from "@/utils/path";
+import type { IFileSystem } from "@/files/filesystem.ts";
+import type { ApolloSettings } from "../settings.ts";
+import { joinAndNormalizePath } from "@/utils/path.ts";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import { formatDate } from "date-fns";
-import { DATE_FORMAT_YMD } from "@/consts";
-import { ReleaseGroup } from "@/types/musicbrainz";
-import ArtistDetailsFile from "@/files/markdown/artist-details";
+import { DATE_FORMAT_YMD } from "@/consts.ts";
+import type { ReleaseGroup } from "@/types/musicbrainz.ts";
+import ArtistDetailsFile from "@/files/markdown/artist-details.ts";
 
 type AlbumOfTheDay = {
 	date: string;
@@ -47,7 +47,7 @@ export async function albumOfTheDay(
 	let artistIndex = 0;
 	let artistId = "",
 		artistName = "";
-	let releaseGroup: ReleaseGroup | undefined = undefined;
+	let releaseGroup: ReleaseGroup | undefined ;
 	do {
 		const artist = artists[artistIndex];
 		if (!artist) {
@@ -78,8 +78,8 @@ export async function albumOfTheDay(
 	if (releaseGroup) {
 		const newAotd = <AlbumOfTheDay>{
 			date: today,
-			artistId: artistId,
-			artistName: artistName,
+			artistId,
+			artistName,
 			albumId: releaseGroup.id,
 			albumTitle: releaseGroup.title,
 		};

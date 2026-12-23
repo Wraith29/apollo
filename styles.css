@@ -33,3 +33,14 @@ p.artist-name {
 	margin-top: 3px;
 	text-decoration: underline;
 }
+
+span.data-span {
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	text-align: center;
+
+	> p.pre-text {
+		margin-right: 5px;
+	}
+}

@@ -1,20 +1,12 @@
 import type { IFileSystem } from "@/files/filesystem";
 import type { ApolloSettings } from "../settings";
 import { joinAndNormalizePath } from "@/utils/path";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
 import { formatDate } from "date-fns";
 import { DATE_FORMAT_YMD } from "@/consts";
 import type { ReleaseGroup } from "@/types/musicbrainz";
 import ArtistDetailsFile from "@/files/markdown/artist-details";
-
-type AlbumOfTheDay = {
-	date: string;
-	artistId: string;
-	artistName: string;
-	albumId: string;
-	albumTitle: string;
-};
+import { AlbumOfTheDay } from "@/types/album";
+import { readAlbumsOfTheDay } from "@/utils/album";
 
 export async function albumOfTheDay(
 	cfg: ApolloSettings,
@@ -24,13 +16,7 @@ export async function albumOfTheDay(
 	await fs.ensureFileExists(aotdPath);
 
 	// Load existing AOTD entries
-	const contents = await fs.readFile(aotdPath);
-	const processor = unified().use(remarkParse);
-	const ast = processor.parse(contents);
-
-	const entries = ast.children
-		.filter((child) => child.type === "code")
-		.map((blk) => JSON.parse(blk.value) as AlbumOfTheDay);
+	const entries = await readAlbumsOfTheDay(fs, aotdPath);
 
 	// If we have already generated todays AOTD
 	const today = formatDate(new Date(), DATE_FORMAT_YMD);
@@ -47,7 +33,7 @@ export async function albumOfTheDay(
 	let artistIndex = 0;
 	let artistId = "",
 		artistName = "";
-	let releaseGroup: ReleaseGroup | undefined ;
+	let releaseGroup: ReleaseGroup | undefined;
 	do {
 		const artist = artists[artistIndex];
 		if (!artist) {
@@ -69,7 +55,10 @@ export async function albumOfTheDay(
 
 			releaseGroup = album;
 			artistId = details.artistId;
-			artistName = artist.slice(0, artist.length - 3);
+			artistName = artist.slice(
+				artist.lastIndexOf("/") + 1,
+				artist.length - 3,
+			);
 		}
 
 		artistIndex++;
@@ -84,6 +73,9 @@ export async function albumOfTheDay(
 			albumTitle: releaseGroup.title,
 		};
 
-		await fs.appendFile(aotdPath, `\`\`\`\n${JSON.stringify(newAotd)}\n\`\`\`\n`);
+		await fs.appendFile(
+			aotdPath,
+			`\`\`\`\n${JSON.stringify(newAotd)}\n\`\`\`\n`,
+		);
 	}
 }

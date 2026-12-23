@@ -1,7 +1,7 @@
-import type { ArtistDetails, ReleaseGroup, ReleaseGroupBrowseRequest } from "@/types/musicbrainz.ts";
-import type { IHttpClient } from "./http.ts";
+import type { ArtistDetails, ReleaseGroup, ReleaseGroupBrowseRequest } from "@/types/musicbrainz";
+import type { IHttpClient } from "./http";
 import type { RequestUrlParam } from "obsidian";
-import type { ApolloSettings } from "@/core/settings.ts";
+import type { ApolloSettings } from "@/core/settings";
 
 const USER_AGENT = "ObsidianMusicManager/1.0.0 (i.acnaylor@gmail.com)";
 

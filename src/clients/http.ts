@@ -4,7 +4,7 @@ import {
 	type RequestUrlResponse,
 	requestUrl,
 } from "obsidian";
-import { sleep } from "@/utils/sleep.ts";
+import { sleep } from "@/utils/sleep";
 
 export interface IHttpClient {
 	httpGet<T>(request: RequestUrlParam): Promise<T>;

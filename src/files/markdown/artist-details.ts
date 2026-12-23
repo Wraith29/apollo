@@ -3,9 +3,9 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
 import { unified } from "unified";
-import type { IFileSystem } from "@/files/filesystem.ts";
-import type { ArtistDetails, ReleaseGroup } from "@/types/musicbrainz.ts";
-import { extractMbidFromUrl } from "@/utils/url.ts";
+import type { IFileSystem } from "@/files/filesystem";
+import type { ArtistDetails, ReleaseGroup } from "@/types/musicbrainz";
+import { extractMbidFromUrl } from "@/utils/url";
 import {
 	buildHeading,
 	buildLink,
@@ -17,7 +17,7 @@ import {
 	buildTableRow,
 	buildText,
 	getIndexOfHeader,
-} from "./utils.ts";
+} from "./utils";
 import remarkGfm from "remark-gfm";
 
 export type FileProperties = {

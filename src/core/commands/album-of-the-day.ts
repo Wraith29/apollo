@@ -1,12 +1,12 @@
-import type { IFileSystem } from "@/files/filesystem.ts";
-import type { ApolloSettings } from "../settings.ts";
-import { joinAndNormalizePath } from "@/utils/path.ts";
+import type { IFileSystem } from "@/files/filesystem";
+import type { ApolloSettings } from "../settings";
+import { joinAndNormalizePath } from "@/utils/path";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import { formatDate } from "date-fns";
-import { DATE_FORMAT_YMD } from "@/consts.ts";
-import type { ReleaseGroup } from "@/types/musicbrainz.ts";
-import ArtistDetailsFile from "@/files/markdown/artist-details.ts";
+import { DATE_FORMAT_YMD } from "@/consts";
+import type { ReleaseGroup } from "@/types/musicbrainz";
+import ArtistDetailsFile from "@/files/markdown/artist-details";
 
 type AlbumOfTheDay = {
 	date: string;

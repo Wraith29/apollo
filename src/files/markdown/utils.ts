@@ -8,7 +8,6 @@ import type {
 	Paragraph,
 	PhrasingContent,
 	Root,
-	RootContent,
 	Table,
 	TableCell,
 	TableRow,

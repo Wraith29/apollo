@@ -1,11 +1,11 @@
-import type { IFileSystem } from "@/files/filesystem.ts";
-import type { HandleSubmitFn } from "@/types/modal.ts";
-import { joinAndNormalizePath } from "@/utils/path.ts";
+import type { IFileSystem } from "@/files/filesystem";
+import type { HandleSubmitFn } from "@/types/modal";
+import { joinAndNormalizePath } from "@/utils/path";
 import { type App, Modal, Setting, SettingGroup } from "obsidian";
-import type { ApolloSettings } from "../settings.ts";
+import type { ApolloSettings } from "../settings";
 import { format } from "date-fns/fp";
 import { parse } from "date-fns";
-import { DATE_FORMAT_DMY } from "@/consts.ts";
+import { DATE_FORMAT_DMY } from "@/consts";
 
 type DropdownOption = {
 	key: string;

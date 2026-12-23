@@ -1,8 +1,8 @@
-import type { IFileSystem } from "@/files/filesystem.ts";
-import type { ApolloSettings } from "@/core/settings.ts";
-import type { IMusicbrainzClient } from "@/clients/musicbrainz.ts";
-import ArtistDetailsFile from "@/files/markdown/artist-details.ts";
-import { joinAndNormalizePath } from "@/utils/path.ts";
+import type { IFileSystem } from "@/files/filesystem";
+import type { ApolloSettings } from "@/core/settings";
+import type { IMusicbrainzClient } from "@/clients/musicbrainz";
+import ArtistDetailsFile from "@/files/markdown/artist-details";
+import { joinAndNormalizePath } from "@/utils/path";
 
 export async function updateArtists(
 	cfg: ApolloSettings,

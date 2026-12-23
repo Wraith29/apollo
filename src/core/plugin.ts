@@ -1,19 +1,19 @@
 import { type App, Plugin, type PluginManifest, Notice } from "obsidian";
-import { HttpClient, type IHttpClient } from "@/clients/http.ts";
+import { HttpClient, type IHttpClient } from "@/clients/http";
 import {
 	type IMusicbrainzClient,
 	MusicbrainzClient,
-} from "@/clients/musicbrainz.ts";
-import { addArtist } from "@/core/commands/add-artist.ts";
-import { FileSystem, type IFileSystem } from "@/files/filesystem.ts";
+} from "@/clients/musicbrainz";
+import { addArtist } from "@/core/commands/add-artist";
+import { FileSystem, type IFileSystem } from "@/files/filesystem";
 import {
 	type ApolloSettings,
 	ApolloSettingsTab,
 	DEFAULT_SETTINGS,
-} from "./settings.ts";
-import { updateArtists } from "./commands/update-artists.ts";
-import { addGig } from "./commands/add-gig.ts";
-import { albumOfTheDay } from "./commands/album-of-the-day.ts";
+} from "./settings";
+import { updateArtists } from "./commands/update-artists";
+import { addGig } from "./commands/add-gig";
+import { albumOfTheDay } from "./commands/album-of-the-day";
 
 export default class ApolloPlugin extends Plugin {
 	public settings: ApolloSettings;

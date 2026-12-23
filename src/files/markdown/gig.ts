@@ -1,5 +1,5 @@
-import type { GigProps } from "@/core/components/add-gig-modal.ts";
-import type { IFileSystem } from "../filesystem.ts";
+import type { GigProps } from "@/core/components/add-gig-modal";
+import type { IFileSystem } from "../filesystem";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import {
@@ -7,7 +7,7 @@ import {
 	buildParagraph,
 	buildText,
 	getIndexOfHeader,
-} from "./utils.ts";
+} from "./utils";
 import type { Root, RootContent } from "mdast";
 import remarkStringify from "remark-stringify";
 

@@ -1,4 +1,4 @@
-import type { IFileSystem } from "@/files/filesystem.ts";
+import type { IFileSystem } from "@/files/filesystem";
 import { getAllTags, type MetadataCache } from "obsidian";
 
 export function getAllTagsInFolder(

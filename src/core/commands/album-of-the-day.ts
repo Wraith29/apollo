@@ -71,6 +71,8 @@ export async function albumOfTheDay(
 			artistName,
 			albumId: releaseGroup.id,
 			albumTitle: releaseGroup.title,
+			rating: 0,
+			topTrack: null,
 		};
 
 		await fs.appendFile(

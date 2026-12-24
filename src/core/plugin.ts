@@ -24,7 +24,6 @@ import {
 	ALBUM_OF_THE_DAY_VIEW_TYPE,
 	AlbumOfTheDayView,
 } from "./components/album-of-the-day-view";
-import { joinAndNormalizePath } from "@/utils/path";
 
 export default class ApolloPlugin extends Plugin {
 	public settings: ApolloSettings;
@@ -95,6 +94,16 @@ export default class ApolloPlugin extends Plugin {
 				await this.activeAlbumOfTheDayView();
 			}),
 		);
+
+		this.registerEvent(
+			this.app.vault.on("modify", async (file) => {
+				if (file?.name !== "Album of the Day.md") {
+					return;
+				}
+
+				await this.activeAlbumOfTheDayView();
+			})
+		)
 	}
 
 	private async activeAlbumOfTheDayView(): Promise<void> {

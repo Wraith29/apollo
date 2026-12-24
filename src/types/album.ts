@@ -4,4 +4,6 @@ export type AlbumOfTheDay = {
 	artistName: string;
 	albumId: string;
 	albumTitle: string;
+	rating: number | null;
+	topTrack: string | null;
 };

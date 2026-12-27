@@ -1,8 +1,6 @@
 import { AlbumOfTheDay } from "@/types/album";
 import { Platform } from "obsidian";
 import { JSX } from "react/jsx-runtime";
-import Star from "lucide-react/icons/star";
-import StarHalf from "lucide-react/icons/star-half";
 
 type AlbumOfTheDayEntryProps = {
 	album: AlbumOfTheDay;

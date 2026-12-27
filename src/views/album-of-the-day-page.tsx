@@ -31,7 +31,7 @@ export function AlbumOfTheDayPage({
 
 	return (
 		<>
-			<h3>Album of the Day</h3>
+			<h2>Album of the Day</h2>
 			{byMonth.map(({ month, items }) => (
 				<AlbumOfTheDayGroup key={month} month={month} entries={items} />
 			))}

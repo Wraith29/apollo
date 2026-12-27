@@ -18,9 +18,9 @@ export function AlbumOfTheDayGroup({
 
 	return (
 		<>
-			<h4>{parsed}</h4>
+			<h3>{parsed}</h3>
 			{entries.map((entry) => (
-				<AlbumOfTheDayEntry album={entry} />
+				<AlbumOfTheDayEntry key={entry.date} album={entry} />
 			))}
 		</>
 	);

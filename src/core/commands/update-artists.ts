@@ -20,7 +20,7 @@ export async function updateArtists(
 			console.error({
 				message: "There was an error updating artist at path",
 				path: file,
-				error: error,
+				error,
 			});
 		}
 	}

@@ -33,3 +33,26 @@ p.artist-name {
 	margin-top: 3px;
 	text-decoration: underline;
 }
+
+p.pre-text {
+	margin-right: 5px;
+}
+
+div.aotd-entry {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+
+	> div.aotd-columns {
+		display: flex;
+		flex-direction: row;
+	}
+}
+
+span.data-span {
+	padding: 0;
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	text-align: center;
+}

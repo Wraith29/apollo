@@ -8,7 +8,6 @@ import type {
 	Paragraph,
 	PhrasingContent,
 	Root,
-	RootContent,
 	Table,
 	TableCell,
 	TableRow,
@@ -34,7 +33,7 @@ type Depth = 1 | 2 | 3 | 4 | 5 | 6;
 export function buildHeading(title: string, depth: Depth): Heading {
 	return {
 		type: "heading",
-		depth: depth,
+		depth,
 		children: [
 			{
 				type: "text",
@@ -58,16 +57,16 @@ export function buildLink(
 ): Link {
 	return {
 		type: "link",
-		url: url,
-		children: children,
-		title: title,
+		url,
+		children,
+		title,
 	};
 }
 
 export function buildParagraph(children: PhrasingContent[]): Paragraph {
 	return {
 		type: "paragraph",
-		children: children,
+		children,
 	};
 }
 
@@ -85,7 +84,7 @@ export function buildListItem(
 	return {
 		type: "listItem",
 		spread: false,
-		children: children,
+		children,
 	};
 }
 
@@ -108,6 +107,6 @@ export function buildTableCell(content: PhrasingContent | PhrasingContent[]): Ta
 
 	return {
 		type: "tableCell",
-		children: children
+		children
 	};
 }

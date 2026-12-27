@@ -17,7 +17,7 @@ export class AddArtistModal extends Modal {
 
 		const description = new DocumentFragment();
 		const link = description.createEl("a");
-		link.innerText = "Musicbrainz website";
+		link.textContent = "Musicbrainz website";
 		link.href = "https://musicbrainz.org/";
 
 		new Setting(this.contentEl)

@@ -5,7 +5,7 @@ import { formatDate } from "date-fns";
 import { DATE_FORMAT_YMD } from "@/consts";
 import type { ReleaseGroup } from "@/types/musicbrainz";
 import ArtistDetailsFile from "@/files/markdown/artist-details";
-import { AlbumOfTheDay } from "@/types/album";
+import type { AlbumOfTheDay } from "@/types/album";
 import { readAlbumsOfTheDay } from "@/utils/album";
 
 export async function albumOfTheDay(

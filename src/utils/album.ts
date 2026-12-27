@@ -1,5 +1,5 @@
-import { IFileSystem } from "@/files/filesystem";
-import { AlbumOfTheDay } from "@/types/album";
+import type { IFileSystem } from "@/files/filesystem";
+import type { AlbumOfTheDay } from "@/types/album";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 

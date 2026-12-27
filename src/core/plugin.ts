@@ -3,9 +3,9 @@ import {
 	Plugin,
 	type PluginManifest,
 	Notice,
-	WorkspaceLeaf,
-	TFile,
-	TAbstractFile,
+	type WorkspaceLeaf,
+	type TFile,
+	type TAbstractFile,
 } from "obsidian";
 import { HttpClient, type IHttpClient } from "@/clients/http";
 import {
@@ -125,7 +125,7 @@ export default class ApolloPlugin extends Plugin {
 					this.app,
 					this.settings,
 					this._fileSystem,
-					this._musicbrainzClient!,
+					this.musicbrainzClient,
 				);
 			},
 		});
@@ -137,7 +137,7 @@ export default class ApolloPlugin extends Plugin {
 				await updateArtists(
 					this.settings,
 					this._fileSystem,
-					this._musicbrainzClient!,
+					this.musicbrainzClient,
 				);
 			},
 		});
@@ -157,5 +157,13 @@ export default class ApolloPlugin extends Plugin {
 				await albumOfTheDay(this.settings, this._fileSystem);
 			},
 		});
+	}
+
+	private get musicbrainzClient(): IMusicbrainzClient {
+		if (this._musicbrainzClient) {
+			return this._musicbrainzClient;
+		}
+
+		throw new Error("Musicbrainz client was null");
 	}
 }

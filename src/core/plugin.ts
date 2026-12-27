@@ -4,6 +4,8 @@ import {
 	type PluginManifest,
 	Notice,
 	WorkspaceLeaf,
+	TFile,
+	TAbstractFile,
 } from "obsidian";
 import { HttpClient, type IHttpClient } from "@/clients/http";
 import {
@@ -78,35 +80,25 @@ export default class ApolloPlugin extends Plugin {
 			(leaf) =>
 				new AlbumOfTheDayView(leaf, this.settings, this._fileSystem),
 		);
+		const activateAotd = async (file: TFile | null | TAbstractFile) => {
+			if (file?.name !== "Album of the Day.md") {
+				return;
+			}
+
+			await this.activateAlbumOfTheDayView();
+		};
 
 		this.addRibbonIcon(
 			"music",
 			"Album of the day",
-			this.activeAlbumOfTheDayView,
+			this.activateAlbumOfTheDayView,
 		);
 
-		this.registerEvent(
-			this.app.workspace.on("file-open", async (file) => {
-				if (file?.name !== "Album of the Day.md") {
-					return;
-				}
-
-				await this.activeAlbumOfTheDayView();
-			}),
-		);
-
-		this.registerEvent(
-			this.app.vault.on("modify", async (file) => {
-				if (file?.name !== "Album of the Day.md") {
-					return;
-				}
-
-				await this.activeAlbumOfTheDayView();
-			})
-		)
+		this.registerEvent(this.app.workspace.on("file-open", activateAotd));
+		this.registerEvent(this.app.vault.on("modify", activateAotd));
 	}
 
-	private async activeAlbumOfTheDayView(): Promise<void> {
+	private async activateAlbumOfTheDayView(): Promise<void> {
 		const { workspace } = this.app;
 		let leaf: WorkspaceLeaf | null = null;
 		const leaves = workspace.getLeavesOfType(ALBUM_OF_THE_DAY_VIEW_TYPE);
